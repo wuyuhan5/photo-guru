@@ -1561,18 +1561,24 @@
       ],
 
       subjects: [
-        { id: 'portrait', label: '静态人像 / 探店' },
-        { id: 'street', label: '扫街走动抓拍' },
-        { id: 'action', label: '跑动 / 宠物 / 车流' },
-        { id: 'landscape', label: '大风景 / 建筑' },
-        { id: 'night', label: '夜景 / 暗光手持' }
+        { id: 'portrait_solo', label: '单人虚化人像' },
+        { id: 'portrait_group', label: '环境人像 / 合影' },
+        { id: 'food', label: '美食 / 咖啡探店' },
+        { id: 'street', label: '扫街抓拍行人' },
+        { id: 'action', label: '萌宠 / 跑动抓拍' },
+        { id: 'landscape', label: '山海风景 / 建筑' },
+        { id: 'snow_bright', label: '雪景 / 白墙日系' },
+        { id: 'long_exp', label: '丝滑湖水 / 车轨' },
+        { id: 'night', label: '夜景霓虹 / 便利店' }
       ],
 
       lights: [
-        { id: 'sunny', label: '大晴天' },
+        { id: 'sunny', label: '顺光大晴天' },
+        { id: 'backlight', label: '逆光 / 大光比' },
+        { id: 'golden', label: '日落黄金时刻' },
         { id: 'cloudy', label: '阴天 / 树荫' },
         { id: 'indoor', label: '室内暖光' },
-        { id: 'dark', label: '夜晚' }
+        { id: 'dark', label: '蓝调 / 夜晚' }
       ],
 
       troubleshoots: [
@@ -1795,109 +1801,188 @@
     // =========================================================================
     function computeExposureAdvice(subject, light) {
       let mode = 'A 档（光圈优先）';
-      let aperture = '当前焦段最大 (f/3.5–5.6)';
+      let focal = '23mm (等效 35mm)';
+      let aperture = '当前焦段最大';
       let shutter = '自动 ≥ 1/125s';
       let autoIso = 'AUTO 1 (上限3200)';
       let ev = '+1/3 EV';
-      let focus = 'AF-S · 单点/人脸识别';
+      let focus = 'AF-S · 单点对焦';
+      let recipe = "Reggie's Portra (C1)";
       let reason = '';
 
-      if (subject === 'portrait') {
-        aperture = '最大光圈 (拉35-45mm增虚化)';
-        focus = 'AF-S · 开启人脸/眼部识别';
+      if (subject === 'portrait_solo') {
+        focal = (light === 'indoor' || light === 'dark') ? '23–35mm (兼顾进光)' : '35–45mm (等效50–69mm)';
+        aperture = '当前焦段最大 (f/4.2–5.6)';
+        focus = 'AF-S · 人脸/眼部识别';
         if (light === 'sunny') {
           shutter = '自动 ≥ 1/125s';
           autoIso = 'AUTO 1 (上限3200)';
-          ev = '+1/3 ~ +2/3 EV (逆光+1)';
-          reason = '晴天拍人像优先保证面部通透，A 档开最大光圈并离主体稍近即可获得柔和背景；逆光记得加曝光补偿。';
+          ev = '+1/3 ~ +2/3 EV';
+          recipe = 'Kodak Portra 400 v2';
+          reason = '拉到 35–45mm 端全开光圈并离主体近一点，套头也能拍出自然虚化，人物脸部不变形。';
+        } else if (light === 'backlight') {
+          shutter = '自动 ≥ 1/125s';
+          autoIso = 'AUTO 1 (开 DR400)';
+          ev = '+2/3 ~ +1 1/3 EV';
+          recipe = "Reggie's Portra (C1)";
+          reason = '逆光人像最容易把脸拍黑！务必大胆加曝光补偿保住面部亮度，背景略过曝反而自带日系通透感。';
+        } else if (light === 'golden') {
+          shutter = '自动 ≥ 1/125s';
+          autoIso = 'AUTO 1 (上限3200)';
+          ev = '+1/3 ~ +2/3 EV';
+          recipe = 'Kodak Gold 200 (C2)';
+          reason = '日落暖光配 Kodak Gold 200 发丝会自带金边，让人物侧对夕阳最出立体感。';
         } else if (light === 'cloudy') {
           shutter = '自动 ≥ 1/125s';
           autoIso = 'AUTO 1 (上限3200)';
           ev = '+1/3 ~ +2/3 EV';
-          reason = '阴天是最好的天然柔光箱，肤色均匀不刺眼，用 AUTO 1 配合 Reggie\'s Portra 直出非常稳。';
+          recipe = "Reggie's Portra (C1)";
+          reason = '阴天是最柔和的天然柔光箱，全开光圈不用担心阴影生硬，肤色还原最稳。';
         } else if (light === 'indoor') {
           shutter = '自动 ≥ 1/60s–1/125s';
           autoIso = 'AUTO 3 或 AUTO 1';
           ev = '+1/3 EV';
-          reason = '室内探店光线较弱，尽量用 15–23mm 端保留 f/3.5–4.2 大光圈，避免拉到 45mm 端导致 ISO 飙升。';
+          recipe = "Reggie's Portra (C1)";
+          reason = '室内尽量用 23mm 端保住约 f/4.2 进光量，让人物靠近窗户或暖灯借光，ISO 会干净很多。';
         } else {
+          focal = '15–23mm (拿最大光圈)';
           shutter = '自动 ≥ 1/30s–1/60s';
           autoIso = 'AUTO 3 (上限6400)';
           ev = '0 ~ +1/3 EV';
-          reason = '夜晚人像让模特面向橱窗或路灯借光，广角端开 f/3.5 + OIS，提醒人物保持静止 1 秒。';
+          recipe = 'Pushed CineStill 800T (C4)';
+          reason = '夜晚人像借橱窗/路灯照亮脸部，广角端开 f/3.5 + OIS，提醒人物停顿 1 秒防糊。';
         }
+      } else if (subject === 'portrait_group') {
+        focal = '15–23mm (等效23–35mm)';
+        focus = 'AF-S · 人脸识别 / 对焦前排';
+        if (light === 'indoor' || light === 'dark') {
+          aperture = 'f/4 – f/5.6 (全员同排站)';
+          shutter = '自动 ≥ 1/60s (开 OIS)';
+          autoIso = 'AUTO 3 (上限6400)';
+          ev = '+1/3 EV';
+          recipe = "Reggie's Portra (C1)";
+          reason = '暗光合影光圈不能缩太小否则太暗，尽量让大家站成同一排避免后排失焦，快门守住 1/60s。';
+        } else {
+          aperture = 'f/5.6 – f/8 (前后排都清)';
+          shutter = '自动 ≥ 1/125s';
+          autoIso = 'AUTO 1 (上限3200)';
+          ev = light === 'backlight' ? '+2/3 ~ +1 EV' : '+1/3 EV';
+          recipe = light === 'golden' ? 'Kodak Gold 200 (C2)' : 'Provia Positive';
+          reason = '环境人像和多人合影需要把背景地标和前后排人脸都拍清楚，缩到 f/5.6–f/8 最保险；广角端别把人放最边缘防拉伸。';
+        }
+      } else if (subject === 'food') {
+        focal = '23–35mm (等效35–50mm)';
+        focus = 'AF-S · 单点对焦主菜';
+        aperture = (light === 'sunny' || light === 'cloudy') ? 'f/4.5 – f/5.6' : '当前焦段最大';
+        shutter = '自动 ≥ 1/60s (开 OIS)';
+        autoIso = light === 'indoor' || light === 'dark' ? 'AUTO 3 (上限6400)' : 'AUTO 1 (上限3200)';
+        ev = light === 'backlight' ? '+2/3 EV' : '+1/3 ~ +2/3 EV';
+        recipe = light === 'indoor' ? "Reggie's Portra (C1)" : 'Kodak Gold 200 (C2)';
+        reason = '拍美食别用 15mm 广角贴太近（盘子会变形），23–35mm 视角最自然；微加 +1/3 EV 会让食物更有食欲，想拍满桌菜清晰就缩到 f/5.6。';
       } else if (subject === 'street') {
+        focal = (light === 'dark') ? '15–23mm (广角大进光)' : '23mm (等效35mm挂机)';
         focus = 'AF-C · 区域对焦';
-        if (light === 'sunny') {
-          aperture = 'f/5.6 – f/8 (景深大不易跑焦)';
+        if (light === 'sunny' || light === 'golden') {
+          aperture = 'f/5.6 – f/8 (防跑焦)';
           shutter = '自动 ≥ 1/250s';
           autoIso = 'AUTO 2 (上限6400)';
-          ev = '0 ~ +1/3 EV';
-          reason = '晴天扫街光线充足，缩到 f/5.6–f/8 能让前后景都清晰、抓拍不易失焦，AUTO 2 守住 1/250s 防拖影。';
+          ev = light === 'golden' ? '0 ~ +1/3 EV' : '0 EV';
+          recipe = light === 'golden' ? 'Classic Cuban Neg (C3)' : "Reggie's Portra (C1)";
+          reason = '晴天扫街缩到 f/5.6–f/8 景深厚、抬手盲拍不易跑焦，AUTO 2 守住 1/250s 定格走动行人。';
+        } else if (light === 'backlight') {
+          aperture = 'f/5.6';
+          shutter = '自动 ≥ 1/250s';
+          autoIso = 'AUTO 2 (开 DR400)';
+          ev = '-1/3 EV (拍剪影) 或 +2/3 (要细节)';
+          recipe = 'Kodak Tri-X 400';
+          reason = '逆光扫街光影反差极强，减 EV 可以直接拍出高级剪影，切黑白 Tri-X 400 质感拉满。';
         } else if (light === 'cloudy') {
-          aperture = 'f/4 – f/5.6';
+          aperture = 'f/4.2 – f/5.6';
           shutter = '自动 ≥ 1/250s';
           autoIso = 'AUTO 2 (上限6400)';
           ev = '+1/3 EV';
-          reason = '阴天光量减少，稍微开大光圈给快门留余地，AUTO 2 确保走动中的路人依然清晰锐利。';
-        } else if (light === 'indoor') {
-          aperture = '当前焦段最大 (优先15-23mm)';
-          shutter = '自动 ≥ 1/125s–1/250s';
-          autoIso = 'AUTO 2 (上限6400)';
-          ev = '0 EV';
-          reason = '室内抓拍必须全开光圈换取快门速度，若快门掉到 1/125s 以下，可等待人物停顿瞬间再按快门。';
+          recipe = "Reggie's Portra (C1)";
+          reason = '阴天光量略降，光圈开大一点给快门留余地，AUTO 2 保住 1/250s 不拍糊。';
         } else {
-          aperture = '15mm 端 f/3.5 全开';
-          shutter = '自动 ≥ 1/125s';
-          autoIso = 'AUTO 2 (可放开到12800)';
-          ev = '-1/3 EV (保霓虹高光)';
-          reason = '夜间扫街减一点曝光补偿既能压住招牌过曝，又能帮快门提速，配合 CineStill 800T 氛围极佳。';
+          aperture = '当前焦段最大 (f/3.5–4.2)';
+          shutter = '自动 ≥ 1/125s–1/250s';
+          autoIso = 'AUTO 2 (上限6400–12800)';
+          ev = light === 'dark' ? '-1/3 EV (保霓虹)' : '0 EV';
+          recipe = light === 'dark' ? 'Pushed CineStill 800T (C4)' : "Reggie's Portra (C1)";
+          reason = '室内或夜晚扫街优先全开光圈换快门，宁可 ISO 高一点带颗粒也别让主体拖影。';
         }
       } else if (subject === 'action') {
         mode = 'S 档（快门优先）';
-        focus = 'AF-C · 广域/跟踪 + CH 连拍';
-        aperture = '相机自动全开';
-        if (light === 'sunny') {
+        focal = (light === 'indoor' || light === 'dark') ? '15–23mm (拿最大光圈)' : '23–45mm (视距离)';
+        aperture = '机身自动全开';
+        focus = 'AF-C · 广域/动物识别 + CH 连拍';
+        recipe = "Reggie's Portra (C1) ⚡零延迟";
+        if (light === 'sunny' || light === 'golden' || light === 'backlight') {
           shutter = '1/500s – 1/1000s';
           autoIso = 'AUTO 2 (上限6400)';
-          ev = '0 EV';
-          reason = '跑动/宠物/车辆时“定格动态”是第一优先级，直接用 S 档锁死 1/500s 以上，开连拍提高抓拍成功率。';
+          ev = light === 'backlight' ? '+2/3 EV' : '0 EV';
+          reason = '拍宠物/跑动时快门是第一位！切 S 档锁死 1/500s 以上，开连拍会自动跳过清晰度延迟，抓拍最稳。';
         } else if (light === 'cloudy') {
           shutter = '1/500s';
           autoIso = 'AUTO 2 (上限6400)';
-          ev = '0 EV';
-          reason = '阴天切 S 档守住 1/500s，把光圈和 ISO 交给机身自动平衡；宁可有点噪点也不要拍糊。';
+          ev = '+1/3 EV';
+          reason = '阴天照样锁 1/500s 定格动作，把光圈和 ISO 交给机身自动平衡。';
         } else {
           shutter = '1/250s – 1/500s';
           autoIso = '上限放开至 12800';
           ev = '-1/3 EV';
-          reason = '暗光抓拍高速运动对套头压力大，务必退回 15mm 广角端拿 f/3.5，或改用 1/30s 水平追焦拍动感拉丝。';
+          reason = '暗光拍动体尽量退回 15mm 端拿 f/3.5 最大进光量，或借路灯/窗边光线抓拍。';
         }
       } else if (subject === 'landscape') {
-        focus = 'AF-S · 单点对焦中景';
-        if (light === 'sunny' || light === 'cloudy') {
-          aperture = 'f/8（画质最锐利甜点）';
-          shutter = '自动 ≥ 1/125s';
-          autoIso = 'AUTO 1 (尽量保持 ISO 160)';
-          ev = light === 'sunny' ? '-1/3 ~ 0 EV' : '+1/3 EV';
-          reason = '风景建筑需要从近到远都清晰锐利，f/8 是 XC 15-45mm 边缘画质最好的区间；大晴天略压曝光防天空死白。';
-        } else {
+        focal = '15–23mm (等效23–35mm)';
+        focus = 'AF-S · 单点对焦中景主体';
+        if (light === 'dark' || light === 'indoor') {
           aperture = '15mm 端 f/3.5 – f/4';
-          shutter = '自动 ≥ 1/30s (开 OIS)';
+          shutter = '自动 ≥ 1/30s (必开 OIS)';
           autoIso = 'AUTO 3 (上限6400)';
           ev = '-1/3 EV';
-          reason = '室内建筑或夜景风光光线不足，优先退回 15mm 广角端开大光圈，配合 OIS 端稳相机压低快门换纯净画质。';
+          recipe = 'Pushed CineStill 800T (C4)';
+          reason = '暗光大景优先退回 15mm 端开大光圈，配 OIS 端稳相机压低快门换更纯净的暗部。';
+        } else {
+          aperture = 'f/8（套头最锐甜点）';
+          shutter = '自动 ≥ 1/125s (阴天 ≥1/60s)';
+          autoIso = 'AUTO 1 (尽量保持低 ISO)';
+          ev = light === 'sunny' ? '-1/3 ~ 0 EV' : (light === 'backlight' ? '-1/3 EV 保天空' : '+1/3 EV');
+          recipe = light === 'golden' ? 'Kodak Gold 200 (C2)' : 'Provia Positive';
+          reason = '山海和建筑追求从近到远都锐利，f/8 是 XC 15-45mm 边缘画质最佳光圈；大光比宁可略欠曝保住云层高光。';
         }
+      } else if (subject === 'snow_bright') {
+        focal = '15–23mm (大景) / 35mm (小品)';
+        aperture = (light === 'indoor' || light === 'dark') ? 'f/4 – f/5.6' : 'f/5.6 – f/8';
+        shutter = '自动 ≥ 1/125s';
+        autoIso = 'AUTO 1 (开 DR400)';
+        ev = '+2/3 ~ +1 EV (白加黑减！)';
+        focus = 'AF-S · 单点对焦建筑/主体';
+        recipe = 'Provia Positive';
+        reason = '大面积白雪、白墙或日系亮景会让相机测光误判变灰！务必按“白加黑减”加 +2/3~+1 EV，同时盯一眼直方图最右边别撞墙死白。';
+      } else if (subject === 'long_exp') {
+        mode = 'S 档或 M 档（必须架稳！）';
+        focal = '15–23mm (等效23–35mm)';
+        aperture = (light === 'dark') ? 'f/8 – f/11 (可出星芒)' : 'f/11 (白天需配 ND 镜)';
+        shutter = (light === 'dark' || light === 'golden') ? '1s – 4s (车轨/丝滑水面)' : '1s – 2s (太亮则降快门或加ND)';
+        autoIso = '手动锁 ISO 160 (关 DR400)';
+        ev = light === 'dark' ? '-1/3 EV' : '0 EV';
+        focus = 'AF-S 对好焦后切 MF 锁定';
+        recipe = light === 'dark' ? 'Pushed CineStill 800T (C4)' : 'Provia Positive';
+        reason = '拍镜面湖水或车轨必须架三脚架或压在栏杆石墩上，且务必【关闭镜头 OIS】+ 开启【2 秒定时自拍】防止按快门震动！';
       } else {
-        focus = 'AF-S · 单点对焦亮处边缘';
-        aperture = '15mm 端 f/3.5 全开';
+        // night
+        focal = '15mm 端 (等效23mm · 最大进光)';
+        aperture = 'f/3.5 全开';
         shutter = '自动 ≥ 1/15s–1/30s (必开 OIS)';
         autoIso = 'AUTO 3 (上限6400–12800)';
-        ev = light === 'dark' ? '-1/3 ~ -2/3 EV' : '0 EV';
-        reason = 'X-M5 没有机身防抖，夜景手持核心技巧是“15mm 最大光圈 + 开启 OIS + 略减 EV 还原夜色暗部 + 找栏杆/墙面借力稳住机身”。';
+        ev = '-1/3 ~ -2/3 EV (压住霓虹高光)';
+        focus = 'AF-S · 单点对焦招牌亮处边缘';
+        recipe = 'Pushed CineStill 800T (C4)';
+        reason = '夜景核心四步：退回 15mm 拿 f/3.5 最大光圈 + 开 OIS + 减 EV 还原夜色暗部防招牌过曝 + 找栏杆/墙面借力稳住机身。';
       }
 
-      return { mode, aperture, shutter, autoIso, ev, focus, reason };
+      return { mode, focal, aperture, shutter, autoIso, ev, focus, recipe, reason };
     }
 
     function renderExposureDecision() {
@@ -1920,10 +2005,12 @@
           <span class="badge badge-info">${advice.autoIso}</span>
         </div>
         <div class="result-grid">
+          <div class="param-box"><div class="param-label">推荐焦段 (15-45)</div><div class="param-val">${advice.focal}</div></div>
           <div class="param-box"><div class="param-label">光圈建议</div><div class="param-val">${advice.aperture}</div></div>
           <div class="param-box"><div class="param-label">快门控制</div><div class="param-val">${advice.shutter}</div></div>
           <div class="param-box"><div class="param-label">曝光补偿 (EV)</div><div class="param-val">${advice.ev}</div></div>
           <div class="param-box"><div class="param-label">对焦模式</div><div class="param-val">${advice.focus}</div></div>
+          <div class="param-box"><div class="param-label">搭档胶片配方</div><div class="param-val">${advice.recipe}</div></div>
         </div>
         <div class="result-reason"><strong>为什么这样设：</strong>${advice.reason}</div>
       `;
