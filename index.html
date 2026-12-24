@@ -486,6 +486,36 @@
       color: var(--sky);
     }
 
+    .badge-tone-cool {
+      background: var(--sky-soft);
+      color: var(--sky);
+      border: 1px solid rgba(91, 143, 185, 0.28);
+    }
+
+    .badge-tone-fresh {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid rgba(107, 155, 134, 0.28);
+    }
+
+    .badge-tone-warm {
+      background: rgba(235, 181, 100, 0.24);
+      color: #9a5b13;
+      border: 1px solid rgba(217, 152, 68, 0.35);
+    }
+
+    [data-theme="dark"] .badge-tone-warm {
+      background: rgba(235, 181, 100, 0.16);
+      color: #f4c678;
+      border: 1px solid rgba(244, 198, 120, 0.28);
+    }
+
+    .badge-tone-mono {
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
     .recipe-desc {
       font-size: 12.5px;
       color: var(--text-secondary);
@@ -1456,37 +1486,68 @@
     const APP_DATA = {
       recipes: [
         {
-          id: 'reggies-portra',
-          name: "Reggie's Portra",
+          id: 'jdrama-cool-chrome',
+          name: '清冷都市日剧',
           slot: 'C1',
-          slotScene: '全天候万能挂机',
-          desc: '基于 Portra 400 改良的日常神方，自动白平衡不挑光线，清晰度为 0 拍完零延迟。',
-          tags: ['全天候', '人像', '扫街'],
-          swatches: ['#efe2cf', '#dfb589', '#c9936d', '#8da0ad', '#48505c'],
+          slotScene: '清透日常 · 都市日剧',
+          toneLabel: '🔵 清透冷调',
+          toneType: 'cool',
+          desc: '《Silent》《First Love》式干净清冷质感，自动白优先去黄提青蓝，清晰度为 0 抓拍零延迟。',
+          tags: ['清透不发黄', '日剧/日系', '全天候', '扫街', '人像'],
+          swatches: ['#dce8f2', '#9fb8cc', '#6d8ca3', '#c8d4d8', '#3c4d5c'],
           sim: 'Classic Chrome',
-          dr: 'DR-Auto',
-          grain: '弱 · 小',
-          cce: '强',
-          ccfxb: '弱',
-          wb: 'Auto',
-          wbShift: 'R:+2, B:-4',
+          dr: 'DR200 (强光 DR400)',
+          grain: '关 (或 弱 · 小)',
+          cce: '弱',
+          ccfxb: '弱 (天空更蓝可开强)',
+          wb: '自动 (白色优先)',
+          wbShift: 'R:-2, B:+2',
           highlight: '-1',
-          shadow: '-1',
-          color: '+2',
-          sharpness: '-2',
+          shadow: '-1.5',
+          color: '0 (更冷 -1)',
+          sharpness: '0',
           nr: '-4',
           clarity: '0',
           iso: 'Auto (上限 6400)',
-          ev: '+1/3 ~ +1',
-          tip: '清晰度为 0，抓拍零延迟！日常不知道用什么的时候直接拧到 C1 就对了。'
+          ev: '+1/3 ~ +2/3',
+          tip: '清晰度为 0 零延迟！把画幅切到 16:9，阴天、咖啡馆窗边和城市街景随手就是日剧截图。'
+        },
+        {
+          id: 'jdrama-airy-astia',
+          name: '日系空气感 (ASTIA)',
+          slot: 'C2',
+          slotScene: '晴天人像 · 治愈空气',
+          toneLabel: '🩵 清透空气',
+          toneType: 'cool',
+          desc: '《海街日记》/滨田英明风明亮治愈感，高光与暗部极柔和、人物肤色白净通透不发黄。',
+          tags: ['清透不发黄', '日剧/日系', '人像', '晴天'],
+          swatches: ['#eef6f9', '#b9dce6', '#a8d5ba', '#f2d9d0', '#5a7380'],
+          sim: 'ASTIA / 柔和',
+          dr: 'DR400',
+          grain: '关',
+          cce: '关',
+          ccfxb: '弱',
+          wb: '自动 (白色优先)',
+          wbShift: 'R:-1, B:+2',
+          highlight: '-2',
+          shadow: '-2',
+          color: '0',
+          sharpness: '0',
+          nr: '-4',
+          clarity: '0',
+          iso: 'Auto (上限 6400)',
+          ev: '+2/3 ~ +1',
+          tip: '微微过曝（+2/3 ~ +1 EV）是空气感的灵魂；想要更淡雅可以把模拟换成 PRO Neg. Std，同样零延迟。'
         },
         {
           id: 'kodak-gold-200',
           name: 'Kodak Gold 200',
-          slot: 'C2',
-          slotScene: '晴天暖阳 · 怀旧',
-          desc: '温暖金黄的午后阳光与日落色调，饱和度通透，极有老式胶卷旅行照味道。',
-          tags: ['晴天', '扫街'],
+          slot: 'C3',
+          slotScene: '晴天日落 · 金黄怀旧',
+          toneLabel: '🟡 暖黄怀旧',
+          toneType: 'warm',
+          desc: '温暖金黄的午后阳光与日落色调，刻意保留老式胶卷暖阳味，专攻大晴天与黄金时刻。',
+          tags: ['暖黄怀旧', '晴天', '扫街'],
           swatches: ['#f7dea1', '#ebb564', '#d4874b', '#7b99a6', '#4a3d31'],
           sim: 'Classic Chrome',
           dr: 'DR400',
@@ -1503,40 +1564,17 @@
           clarity: '-2',
           iso: 'Auto (上限 6400)',
           ev: '+2/3 ~ +1',
-          tip: '大太阳和日落黄金时刻最出片；若需要快速连拍，可临时把 Clarity 改 0 或切连拍模式。'
-        },
-        {
-          id: 'classic-cuban-neg',
-          name: 'Classic Cuban Neg',
-          slot: 'C3',
-          slotScene: '复古旅拍 · 浓郁',
-          desc: '基于 Classic Neg. 的高人气复古暖调配方，大晴天与高光比街景表现力极强。',
-          tags: ['晴天', '扫街'],
-          swatches: ['#ebd1ae', '#da9864', '#b3664b', '#6d8a8c', '#3d4547'],
-          sim: 'Classic Neg.',
-          dr: 'DR400',
-          grain: '强 · 大',
-          cce: '强',
-          ccfxb: '强',
-          wb: 'Auto',
-          wbShift: 'R:+4, B:-5',
-          highlight: '-2',
-          shadow: '+1',
-          color: '+4',
-          sharpness: '0',
-          nr: '-4',
-          clarity: '-4',
-          iso: 'Auto (500–6400)',
-          ev: '0 ~ +1/3',
-          tip: '正常曝光偏暖，略微欠曝（-1/3）暗部会带胶片青蓝；Clarity -4 写卡较慢，抓拍可调回 0。'
+          tip: '大太阳和日落最出片，阴天或室内慎用（会发黄）；需要连拍时可把 Clarity 改 0 或切连拍模式。'
         },
         {
           id: 'cinestill-800t',
           name: 'Pushed CineStill 800T',
           slot: 'C4',
-          slotScene: '夜景霓虹 · 电影感',
-          desc: '模拟灯光卷电影胶片，青冷暗部配霓虹暖光，适合蓝调时刻、便利店与城市夜晚。',
-          tags: ['夜景', '扫街'],
+          slotScene: '夜景霓虹 · 电影冷蓝',
+          toneLabel: '🔵 青蓝冷调',
+          toneType: 'cool',
+          desc: '模拟灯光卷电影胶片，青冷暗部压掉路灯黄光、凸显霓虹氛围，适合蓝调时刻与城市夜晚。',
+          tags: ['清透不发黄', '夜景', '扫街'],
           swatches: ['#a7dcd0', '#48a9a6', '#2e7485', '#efa94a', '#263242'],
           sim: 'Eterna',
           dr: 'DR400',
@@ -1556,35 +1594,66 @@
           tip: '想要更强烈的赛博冷蓝色可以把 B 偏移推到 +7；暗光手持记得退回 15mm 端（f/3.5）并开 OIS。'
         },
         {
-          id: 'kodak-portra-400-v2',
-          name: 'Kodak Portra 400 v2',
+          id: 'reggies-portra',
+          name: "Reggie's Portra",
           slot: '',
-          slotScene: '备选 · 经典人像',
-          desc: '经典暖调负片质感，暗部柔和、肤色自然通透，顺光与侧光拍人像极稳。',
-          tags: ['晴天', '人像'],
-          swatches: ['#f3e3d3', '#e4ba97', '#cc997c', '#91a1ad', '#4c4f57'],
+          slotScene: '备选 · 全天候微暖',
+          toneLabel: '🟡 微暖奶油',
+          toneType: 'warm',
+          desc: '经典全天候微暖日常方，弱颗粒+清晰度为 0 不发脏，喜欢柔和奶油暖调时很耐看。',
+          tags: ['暖黄怀旧', '全天候', '人像', '扫街'],
+          swatches: ['#efe2cf', '#dfb589', '#c9936d', '#8da0ad', '#48505c'],
           sim: 'Classic Chrome',
-          dr: 'DR400',
-          grain: '强 · 小',
+          dr: 'DR-Auto',
+          grain: '弱 · 小',
           cce: '强',
-          ccfxb: '弱 (或关)',
-          wb: '5200K',
-          wbShift: 'R:+1, B:-6',
-          highlight: '0',
-          shadow: '-2',
+          ccfxb: '弱',
+          wb: 'Auto',
+          wbShift: 'R:+2, B:-4',
+          highlight: '-1',
+          shadow: '-1',
           color: '+2',
           sharpness: '-2',
           nr: '-4',
-          clarity: '-2',
+          clarity: '0',
           iso: 'Auto (上限 6400)',
           ev: '+1/3 ~ +1',
-          tip: '如果觉得室内或阴天画面略偏绿，可以把白平衡偏移微调为 R:+2, B:-5。'
+          tip: '清晰度为 0 抓拍零延迟；如果觉得拍人或室内略偏黄，把 B:-4 改成 B:-1 或 0 立刻变清爽。'
+        },
+        {
+          id: 'provia-positive',
+          name: 'Provia Positive',
+          slot: '',
+          slotScene: '备选 · 日系动漫通透',
+          toneLabel: '🟢 清透鲜明',
+          toneType: 'fresh',
+          desc: '新海诚风通透高饱和反转片感，色彩干净鲜明、蓝色深邃，拍晴空、樱花、电车很有动画感。',
+          tags: ['清透不发黄', '日剧/日系', '晴天', '扫街'],
+          swatches: ['#7dd3fc', '#3898d4', '#f7df81', '#f39ebc', '#3c4c63'],
+          sim: 'Provia',
+          dr: 'DR400',
+          grain: '强 · 小',
+          cce: '强',
+          ccfxb: '强',
+          wb: '自动 (白色优先)',
+          wbShift: 'R:+2, B:-3',
+          highlight: '-1',
+          shadow: '+1',
+          color: '+4',
+          sharpness: '-1',
+          nr: '-4',
+          clarity: '+2',
+          iso: 'Auto (上限 6400)',
+          ev: '+1/3 ~ +1',
+          tip: '晴天拍蓝天白云和花朵极通透；想完全去掉微暖可把 B:-3 改 B:0；抓拍时切连拍自动跳过 Clarity 延迟。'
         },
         {
           id: 'kodak-trix-400',
           name: 'Kodak Tri-X 400',
           slot: '',
           slotScene: '备选 · 高反差黑白',
+          toneLabel: '⚪ 纯黑白',
+          toneType: 'mono',
           desc: '经典粗颗粒高反差黑白，阴雨天光线平淡或想专心拍建筑光影线条时的杀手锏。',
           tags: ['黑白', '扫街'],
           swatches: ['#f1f5f9', '#cbd5e1', '#8896a8', '#4d5b6e', '#242c38'],
@@ -1603,32 +1672,7 @@
           clarity: '+4',
           iso: '1600 – 12800',
           ev: '+1/3 ~ +1',
-          tip: '这套配方 ISO 越高越有老胶片粗颗粒质感（建议 ISO 1600 起步）；强光下可拉高快门压暗。'
-        },
-        {
-          id: 'provia-positive',
-          name: 'Provia Positive',
-          slot: '',
-          slotScene: '备选 · 日系动漫通透',
-          desc: '新海诚风通透高饱和反转片感，色彩干净鲜明、蓝色深邃，拍晴空、樱花、电车与城市很有动画感。',
-          tags: ['日系/动漫', '晴天', '全天候', '扫街'],
-          swatches: ['#7dd3fc', '#3898d4', '#f7df81', '#f39ebc', '#3c4c63'],
-          sim: 'Provia',
-          dr: 'DR400',
-          grain: '强 · 小',
-          cce: '强',
-          ccfxb: '强',
-          wb: '自动 (白色优先)',
-          wbShift: 'R:+2, B:-3',
-          highlight: '-1',
-          shadow: '+1',
-          color: '+4',
-          sharpness: '-1',
-          nr: '-4',
-          clarity: '+2',
-          iso: 'Auto (上限 6400)',
-          ev: '+1/3 ~ +1',
-          tip: '晴天拍蓝天白云和花朵极通透；Clarity +2 写卡略停顿，抓拍时可切连拍自动跳过或改 0。'
+          tip: '这套配方 ISO 越高越有老胶片粗颗粒质感（建议 ISO 1600 起步）；无偏黄问题，强光下可拉高快门压暗。'
         }
       ],
 
@@ -1700,7 +1744,7 @@
       inspirations: [
         { tag: '焦段挑战', text: '接下来 30 分钟，只用等效 35mm（23mm 端）拍满 10 张', hint: '固定焦段能逼自己用脚步构图，画面更有统一的故事感。' },
         { tag: '构图练习', text: '寻找 3 个“框中框”构图（门框、车窗、树枝、走廊）', hint: '用前景天然画框把主体框在里面，层次感立刻出来。' },
-        { tag: '色彩捕捉', text: '拍一组红蓝或冷暖撞色的街头画面', hint: '搭配 Classic Cuban Neg 或 Kodak Gold 200，撞色会非常出彩。' },
+        { tag: '色彩捕捉', text: '拍一组红蓝或冷暖撞色的街头画面', hint: '搭配 清冷都市日剧 (C1) 或 Kodak Gold 200 (C3)，撞色会非常出彩。' },
         { tag: '视角变化', text: '把 X-M5 翻转屏翻出来，低角度贴近地面仰拍', hint: '利用 15mm 广角端仰拍建筑、路人或宠物，视觉张力拉满。' },
         { tag: '光影游戏', text: '只拍“影子”或“穿过缝隙的一束光”', hint: '对着亮部测光并减 -2/3 EV，或者直接切 Kodak Tri-X 400 黑白拍！' },
         { tag: '极简留白', text: '找一面干净的墙或大片天空，让主体只占画面 1/9', hint: '善用留白，避免把杂乱背景塞进画面。' },
@@ -1804,7 +1848,7 @@
     }
 
     function renderRecipeFilters() {
-      const filters = ['全部', '日系/动漫', '晴天', '全天候', '人像', '扫街', '夜景', '黑白'];
+      const filters = ['全部', '清透不发黄', '暖黄怀旧', '日剧/日系', '人像', '扫街', '夜景', '黑白'];
       const row = document.getElementById('recipeFilters');
       row.innerHTML = filters.map(f => `
         <button type="button" class="chip ${state.recipeFilter === f ? 'active' : ''}" data-filter="${f}">${f}</button>
@@ -1832,6 +1876,7 @@
                 <div class="recipe-title-wrap">
                   <span class="recipe-name">${r.name}</span>
                   ${r.slot ? `<span class="badge badge-slot">${r.slot}</span>` : ''}
+                  ${r.toneLabel ? `<span class="badge badge-tone-${r.toneType || 'cool'}">${r.toneLabel}</span>` : ''}
                   ${isFast
                     ? '<span class="badge badge-fast">⚡ 零延迟</span>'
                     : `<span class="badge badge-warn">⏱ Clarity ${r.clarity}</span>`}
@@ -1879,7 +1924,7 @@
       let autoIso = 'AUTO 1 (上限3200)';
       let ev = '+1/3 EV';
       let focus = 'AF-S · 单点对焦';
-      let recipe = "Reggie's Portra (C1)";
+      let recipe = '清冷都市日剧 (C1)';
       let reason = '';
 
       if (subject === 'portrait_solo') {
@@ -1890,31 +1935,31 @@
           shutter = '自动 ≥ 1/125s';
           autoIso = 'AUTO 1 (上限3200)';
           ev = '+1/3 ~ +2/3 EV';
-          recipe = 'Kodak Portra 400 v2';
+          recipe = '日系空气感 (C2)';
           reason = '拉到 35–45mm 端全开光圈并离主体近一点，套头也能拍出自然虚化，人物脸部不变形。';
         } else if (light === 'backlight') {
           shutter = '自动 ≥ 1/125s';
           autoIso = 'AUTO 1 (开 DR400)';
           ev = '+2/3 ~ +1 1/3 EV';
-          recipe = "Reggie's Portra (C1)";
+          recipe = '清冷都市日剧 (C1)';
           reason = '逆光人像最容易把脸拍黑！务必大胆加曝光补偿保住面部亮度，背景略过曝反而自带日系通透感。';
         } else if (light === 'golden') {
           shutter = '自动 ≥ 1/125s';
           autoIso = 'AUTO 1 (上限3200)';
           ev = '+1/3 ~ +2/3 EV';
-          recipe = 'Kodak Gold 200 (C2)';
+          recipe = 'Kodak Gold 200 (C3)';
           reason = '日落暖光配 Kodak Gold 200 发丝会自带金边，让人物侧对夕阳最出立体感。';
         } else if (light === 'cloudy') {
           shutter = '自动 ≥ 1/125s';
           autoIso = 'AUTO 1 (上限3200)';
           ev = '+1/3 ~ +2/3 EV';
-          recipe = "Reggie's Portra (C1)";
+          recipe = '清冷都市日剧 (C1)';
           reason = '阴天是最柔和的天然柔光箱，全开光圈不用担心阴影生硬，肤色还原最稳。';
         } else if (light === 'indoor') {
           shutter = '自动 ≥ 1/60s–1/125s';
           autoIso = 'AUTO 3 或 AUTO 1';
           ev = '+1/3 EV';
-          recipe = "Reggie's Portra (C1)";
+          recipe = '清冷都市日剧 (C1)';
           reason = '室内尽量用 23mm 端保住约 f/4.2 进光量，让人物靠近窗户或暖灯借光，ISO 会干净很多。';
         } else {
           focal = '15–23mm (拿最大光圈)';
@@ -1932,14 +1977,14 @@
           shutter = '自动 ≥ 1/60s (开 OIS)';
           autoIso = 'AUTO 3 (上限6400)';
           ev = '+1/3 EV';
-          recipe = "Reggie's Portra (C1)";
+          recipe = '清冷都市日剧 (C1)';
           reason = '暗光合影光圈不能缩太小否则太暗，尽量让大家站成同一排避免后排失焦，快门守住 1/60s。';
         } else {
           aperture = 'f/5.6 – f/8 (前后排都清)';
           shutter = '自动 ≥ 1/125s';
           autoIso = 'AUTO 1 (上限3200)';
           ev = light === 'backlight' ? '+2/3 ~ +1 EV' : '+1/3 EV';
-          recipe = light === 'golden' ? 'Kodak Gold 200 (C2)' : 'Provia Positive';
+          recipe = light === 'golden' ? 'Kodak Gold 200 (C3)' : '日系空气感 (C2)';
           reason = '环境人像和多人合影需要把背景地标和前后排人脸都拍清楚，缩到 f/5.6–f/8 最保险；广角端别把人放最边缘防拉伸。';
         }
       } else if (subject === 'food') {
@@ -1949,7 +1994,7 @@
         shutter = '自动 ≥ 1/60s (开 OIS)';
         autoIso = light === 'indoor' || light === 'dark' ? 'AUTO 3 (上限6400)' : 'AUTO 1 (上限3200)';
         ev = light === 'backlight' ? '+2/3 EV' : '+1/3 ~ +2/3 EV';
-        recipe = light === 'indoor' ? "Reggie's Portra (C1)" : 'Kodak Gold 200 (C2)';
+        recipe = light === 'indoor' ? '清冷都市日剧 (C1)' : '日系空气感 (C2)';
         reason = '拍美食别用 15mm 广角贴太近（盘子会变形），23–35mm 视角最自然；微加 +1/3 EV 会让食物更有食欲，想拍满桌菜清晰就缩到 f/5.6。';
       } else if (subject === 'street') {
         focal = (light === 'dark') ? '15–23mm (广角大进光)' : '23mm (等效35mm挂机)';
@@ -1959,7 +2004,7 @@
           shutter = '自动 ≥ 1/250s';
           autoIso = 'AUTO 2 (上限6400)';
           ev = light === 'golden' ? '0 ~ +1/3 EV' : '0 EV';
-          recipe = light === 'golden' ? 'Classic Cuban Neg (C3)' : "Reggie's Portra (C1)";
+          recipe = light === 'golden' ? 'Kodak Gold 200 (C3)' : '清冷都市日剧 (C1)';
           reason = '晴天扫街缩到 f/5.6–f/8 景深厚、抬手盲拍不易跑焦，AUTO 2 守住 1/250s 定格走动行人。';
         } else if (light === 'backlight') {
           aperture = 'f/5.6';
@@ -1973,14 +2018,14 @@
           shutter = '自动 ≥ 1/250s';
           autoIso = 'AUTO 2 (上限6400)';
           ev = '+1/3 EV';
-          recipe = "Reggie's Portra (C1)";
+          recipe = '清冷都市日剧 (C1)';
           reason = '阴天光量略降，光圈开大一点给快门留余地，AUTO 2 保住 1/250s 不拍糊。';
         } else {
           aperture = '当前焦段最大 (f/3.5–4.2)';
           shutter = '自动 ≥ 1/125s–1/250s';
           autoIso = 'AUTO 2 (上限6400–12800)';
           ev = light === 'dark' ? '-1/3 EV (保霓虹)' : '0 EV';
-          recipe = light === 'dark' ? 'Pushed CineStill 800T (C4)' : "Reggie's Portra (C1)";
+          recipe = light === 'dark' ? 'Pushed CineStill 800T (C4)' : '清冷都市日剧 (C1)';
           reason = '室内或夜晚扫街优先全开光圈换快门，宁可 ISO 高一点带颗粒也别让主体拖影。';
         }
       } else if (subject === 'action') {
@@ -1988,7 +2033,7 @@
         focal = (light === 'indoor' || light === 'dark') ? '15–23mm (拿最大光圈)' : '23–45mm (视距离)';
         aperture = '机身自动全开';
         focus = 'AF-C · 广域/动物识别 + CH 连拍';
-        recipe = "Reggie's Portra (C1) ⚡零延迟";
+        recipe = '清冷都市日剧 (C1) ⚡零延迟';
         if (light === 'sunny' || light === 'golden' || light === 'backlight') {
           shutter = '1/500s – 1/1000s';
           autoIso = 'AUTO 2 (上限6400)';
@@ -2020,7 +2065,7 @@
           shutter = '自动 ≥ 1/125s (阴天 ≥1/60s)';
           autoIso = 'AUTO 1 (尽量保持低 ISO)';
           ev = light === 'sunny' ? '-1/3 ~ 0 EV' : (light === 'backlight' ? '-1/3 EV 保天空' : '+1/3 EV');
-          recipe = light === 'golden' ? 'Kodak Gold 200 (C2)' : 'Provia Positive';
+          recipe = light === 'golden' ? 'Kodak Gold 200 (C3)' : '日系空气感 (C2)';
           reason = '山海和建筑追求从近到远都锐利，f/8 是 XC 15-45mm 边缘画质最佳光圈；大光比宁可略欠曝保住云层高光。';
         }
       } else if (subject === 'snow_bright') {
