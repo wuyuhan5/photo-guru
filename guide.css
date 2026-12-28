@@ -1,0 +1,298 @@
+/* =========================================================================
+   实拍技巧 Tab 专属样式（延续小清新水彩手账风，完整适配夜间模式）
+   ========================================================================= */
+
+.bottom-nav {
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+
+.nav-btn {
+  font-size: 11px;
+  padding: 6px 2px;
+}
+
+/* 顶部主体选择胶囊 */
+.guide-pills {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 12px;
+  scrollbar-width: none;
+}
+
+.guide-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.guide-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(92, 74, 56, 0.05);
+}
+
+.guide-pill:active {
+  transform: scale(0.96);
+}
+
+.guide-pill.active {
+  background: var(--accent);
+  border-color: var(--accent-dark);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(108, 154, 118, 0.25);
+}
+
+body.theme-night .guide-pill.active {
+  color: #0f172a;
+}
+
+/* 主体大卡头部 */
+.guide-hero-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 12%, var(--sky-soft), transparent 48%),
+    radial-gradient(circle at 8% 90%, var(--peach-soft), transparent 48%),
+    var(--bg-card);
+}
+
+.guide-hero-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.guide-hero-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.guide-hero-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin: 4px 0 0;
+}
+
+/* 黄金起手式 4 格速查 */
+.guide-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.guide-setup-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.guide-setup-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.guide-setup-val {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+/* 手绘线稿构图示意区 */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.comp-card {
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.comp-svg-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg);
+}
+
+.comp-svg-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.comp-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.comp-desc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* 3 条现场实战动作 */
+.guide-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.guide-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid rgba(108, 154, 118, 0.35);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.guide-step-body {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.guide-step-body strong {
+  color: var(--text);
+}
+
+/* X-M5 + 15-45 专属贴士 */
+.guide-xm5-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--sky-soft);
+  border-left: 3px solid var(--sky);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.guide-xm5-box strong {
+  color: var(--text);
+}
+
+/* 常见翻车 -> 立刻改法 */
+.pitfall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pitfall-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.pitfall-bad {
+  color: var(--rose);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.pitfall-good {
+  color: var(--text-secondary);
+}
+
+.pitfall-good strong {
+  color: var(--accent-text);
+}
+
+/* 一键跳转推荐配方 */
+.guide-recipe-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guide-recipe-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 99px;
+  border: 1.5px solid var(--border);
+  background: var(--peach-soft);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.guide-recipe-btn:hover {
+  border-color: var(--accent);
+}
+
+.guide-recipe-btn:active {
+  transform: scale(0.96);
+}
+
+.guide-recipe-arrow {
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+/* SVG 线稿色彩变量，自动适配水彩与夜间模式 */
+.svg-grid { stroke: var(--border-strong); stroke-dasharray: 3 3; stroke-width: 1; opacity: 0.7; }
+.svg-ink { stroke: var(--text); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.svg-ink-soft { stroke: var(--text-secondary); stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.svg-accent { stroke: var(--accent-dark); fill: var(--accent-soft); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svg-sky { stroke: var(--sky); fill: var(--sky-soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.svg-peach { stroke: var(--peach); fill: var(--peach-soft); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svg-amber { stroke: var(--amber); fill: var(--amber-soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.svg-rose { stroke: var(--rose); fill: var(--rose-soft); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svg-dot { fill: var(--peach); }
+.svg-label { fill: var(--text-muted); font-size: 9px; font-weight: 700; font-family: var(--sans); }
